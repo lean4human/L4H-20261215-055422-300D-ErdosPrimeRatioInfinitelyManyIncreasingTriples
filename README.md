@@ -20,9 +20,11 @@ Authors: Paul Erdős
 
 Location: Er65b, p. 204, increasing alternative in the sentence beginning “We do not know if”.
 
-Erdős’s two-consecutive-large-gaps theorem of 1949, cited immediately after the question in Er65b, implies the answer with the prime number theorem. Ford, Maynard and Tao give a stronger bound in Theorem 1 of Chains of Large Gaps Between Primes.
+Registration kind: `written-result`
 
-Previous manuscript commit: `9f394128d6f8a07cdbd31085f62816ec9bf2253f`
+Erdős’s two-consecutive-large-gaps theorem of 1949, cited immediately after the question in Er65b, implies the answer with the prime number theorem. Ford, Maynard and Tao give a stronger bound in Theorem 1 of Chains of Large Gaps Between Primes. The argument follows from the 1949 theorem recalled on the same page as the question.
+
+Previous manuscript commit: `0d6cb28120e489f7a0958124b927fce94ea0baa9`
 
 ## 中文题名
 
