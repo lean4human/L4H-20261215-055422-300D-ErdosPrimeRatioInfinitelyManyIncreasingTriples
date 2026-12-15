@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-055422-300D-ErdosPrimeRatioInfinitelyManyIncreasingTriples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d4047c16efaf4dd0c6003f7e48448512c8b844825e4b5086ef82a6b999df2653",
+      "source": {
+        "revision": "9f394128d6f8a07cdbd31085f62816ec9bf2253f",
+        "path": "README.md",
+        "sha256": "526e8cf4095b15decfb382629fe63bab6042ba4c7ce66a0a015950bb5293ff02",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Er65b, p. 204, increasing alternative in the sentence beginning “We do not know if”.",
+        "prior_credit": "Erdős’s two-consecutive-large-gaps theorem of 1949, cited immediately after the question in Er65b, implies the answer with the prime number theorem. Ford, Maynard and Tao give a stronger bound in Theorem 1 of Chains of Large Gaps Between Primes."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many positive integers $n$ for which\n\n$$u_n<u_{n+1}<u_{n+2}\\,?$$",
+          "title": "Erdős’s question on infinitely many strictly increasing triples of consecutive prime-to-index ratios",
+          "value": "The target isolates the two consecutive strict increases as an infinitude problem. It makes the implication from a theorem about two consecutive large prime gaps explicit."
+        },
+        "zh": {
+          "statement": "是否存在无穷多个正整数 $n$ 满足\n\n$$u_n<u_{n+1}<u_{n+2}\\,?$$",
+          "title": "Erdős 关于相邻三项素数与序号之比严格递增无穷多次的问题",
+          "value": "目标刻画连续两次严格上升出现无穷多次的命题，可精确核对同时控制两个相邻大素数间隔的定理如何推出它。"
+        }
+      }
+    }
+  }
 }
