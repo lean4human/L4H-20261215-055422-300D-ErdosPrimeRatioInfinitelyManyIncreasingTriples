@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first Lean index zero evaluates to the prime 2, which is p_1 in the paper.",
+      "clause": "prime-enumeration",
+      "conclusion": "At Lean index n the numerator is exactly the paper’s prime p_{n+1}.",
+      "definitions": "Nat.nth Nat.Prime is the increasing enumeration of the natural primes with zero-based indexing.",
+      "dependencies": "Mathlib’s Nat.nth and Nat.Prime supply the enumeration and the predicate defining its entries.",
+      "hypotheses": "The manuscript specifies every prime in increasing order, with the first paper index equal to one.",
+      "nonvacuity": "The sequence starts 2, 3, 5, 7, and infinitude of primes supplies an entry for every index.",
+      "quantifiers": "Every positive paper index m has a unique Lean index n = m − 1 in the full prime sequence.",
+      "scope_and_credit": "This is the sequence used by Paul Erdős to define u_k = p_k/k in the 1965 text on printed page 204.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first two denominators are 1 and 2, so the corresponding quotients are 2 and 3/2.",
+      "clause": "real-ratio",
+      "conclusion": "The value of Lean u n is the paper’s real quotient p_m/m for m = n + 1.",
+      "definitions": "The Lean term casts the prime and index to real numbers and divides by the cast index plus one.",
+      "dependencies": "The definition depends on the natural-to-real coercion and the division operation on ℝ.",
+      "hypotheses": "For each n in ℕ the real divisor n + 1 is positive and equals the paper index m.",
+      "nonvacuity": "The quotients at paper indices 2 and 3 are 3/2 and 5/3, distinct real values.",
+      "quantifiers": "The quotient is defined at every natural Lean index and thus at every positive paper index.",
+      "scope_and_credit": "The paper defines the quotient on page 204. The Chinese and English assumptions both explicitly use real quotients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum Lean start zero corresponds to paper start one. The same shift applies throughout the sequence.",
+      "clause": "infinitely-many-starts",
+      "conclusion": "The paper’s increasing pattern has infinitely many starting indices exactly when the Lean set is infinite.",
+      "definitions": "The set is formed by filtering all Lean indices through the two adjacent strict comparisons.",
+      "dependencies": "Set.Infinite expresses the size condition. The correspondence uses the bijection of starting indices.",
+      "hypotheses": "The shift by one is a bijection onto the positive paper indices and preserves each window’s offsets.",
+      "nonvacuity": "Erdős’s 1949 theorem gives two simultaneous large gaps at arbitrarily large indices. For sufficiently large starts both outrun the corresponding quotients.",
+      "quantifiers": "The set of starts is infinite. For a subset of the naturals this requires a qualifying start above every finite bound.",
+      "scope_and_credit": "The 1965 phrase “infinitely many solutions” refers to triples. ErPr61’s positive lower density claim counts individual steps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tie in either pair fails the chain. A decrease in either pair also fails it.",
+      "clause": "strict-increasing-triple",
+      "conclusion": "The target requires u n < u (n + 1) and u (n + 1) < u (n + 2).",
+      "definitions": "The displayed chain means two real strict inequalities joined by conjunction at offsets zero, one, and two.",
+      "dependencies": "The statement uses real strict order and conjunction. In the written proof each adjacent gap is compared with the quotient at the start of that step.",
+      "hypotheses": "All three values use the same normalized prime sequence and have consecutive indices.",
+      "nonvacuity": "At paper index two, 3/2 < 5/3 < 7/4 verifies both strict inequalities.",
+      "quantifiers": "For every qualifying start, both strict inequalities must hold jointly at that same start.",
+      "scope_and_credit": "Erdős 1965 page 204 gives this exact direction and recalls Erdős 1949 theorem (5), which implies it. Ford, Maynard and Tao’s Theorem 1 strengthens the gap bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0f825050903b0e4bbc7b1366d8c2de4835dd1a3eb82e8a6f736959360ac059b1",
+  "repository": "lean4human/L4H-20261215-055422-300D-ErdosPrimeRatioInfinitelyManyIncreasingTriples",
+  "reviewer_operation": "site-review--4MKSXzwrlPyXqdB1HUIeA2f5zC_3mKEIsc4kvmu-AI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The 1965 printed page 204 defines the quotient and explicitly asks about infinitely many occurrences of each strict three-term chain. The four clauses cover the complete increasing alternative and match both languages of the frozen manuscript. Its source attribution matches the same-version management content. Page 204 immediately recalls theorem (5) from Erdős’s 1949 paper, which strictly increases both quotients on infinitely many windows after applying the prime number theorem to both indices. This supports written-result and the 1949 reference’s prior-solution role. ErPr61 page 256 treats lower density of single steps and independently asks the decreasing-triple question.",
+  "source_digest": "78e3f83a76c8848df3d49351f6a362b02bb9355a0a0bc2d6b99cc6a070e74c5b",
+  "target_id": "proposition"
+}
