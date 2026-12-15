@@ -11,18 +11,18 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "state": "preparing",
       "target_digest": "d4047c16efaf4dd0c6003f7e48448512c8b844825e4b5086ef82a6b999df2653",
       "source": {
-        "revision": "0d6cb28120e489f7a0958124b927fce94ea0baa9",
+        "revision": "c8522df51009405422bce80634f8d5b5b4ead64c",
         "path": "README.md",
-        "sha256": "b7262372ec9b0b217faa3e64c9c83d46edef40218b48465190bc3750f1b1a5c2",
+        "sha256": "78e3f83a76c8848df3d49351f6a362b02bb9355a0a0bc2d6b99cc6a070e74c5b",
         "authors": [
           "Paul Erdős"
         ],
         "locator": "Er65b, p. 204, increasing alternative in the sentence beginning “We do not know if”.",
-        "prior_credit": "Erdős’s two-consecutive-large-gaps theorem of 1949, cited immediately after the question in Er65b, implies the answer with the prime number theorem. Ford, Maynard and Tao give a stronger bound in Theorem 1 of Chains of Large Gaps Between Primes."
+        "prior_credit": "Erdős’s two-consecutive-large-gaps theorem of 1949, cited immediately after the question in Er65b, implies the answer with the prime number theorem. Ford, Maynard and Tao give a stronger bound in Theorem 1 of Chains of Large Gaps Between Primes. The argument follows from the 1949 theorem recalled on the same page as the question."
       },
       "reading": {
         "en": {
