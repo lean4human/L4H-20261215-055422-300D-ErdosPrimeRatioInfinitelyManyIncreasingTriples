@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The indices in the paper start at $1$. For each integer $n\\ge 1$, $p_n$ is the $n$th prime in increasing order",
+      "id": "prime-enumeration",
+      "lean_fragment": "Nat.nth Nat.Prime n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$u_n=p_n/n$ 是实数。",
+      "id": "real-ratio",
+      "lean_fragment": "let u : ℕ → ℝ := fun n => (Nat.nth Nat.Prime n : ℝ) / ((n : ℝ) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在无穷多个正整数 $n$ 满足",
+      "id": "infinitely-many-starts",
+      "lean_fragment": "Set.Infinite {n : ℕ | u n < u (n + 1) ∧ u (n + 1) < u (n + 2)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$u_n<u_{n+1}<u_{n+2}\\,?$$",
+      "id": "strict-increasing-triple",
+      "lean_fragment": "u n < u (n + 1) ∧ u (n + 1) < u (n + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c8522df51009405422bce80634f8d5b5b4ead64c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition uses the full sequence of primes, starting at Lean index zero, and requires both strict increases at each of infinitely many starts.",
+      "credit": "Paul Erdős posed the question on printed page 204 in 1965 and recalled his 1949 theorem on two consecutive large gaps on the same page. That theorem and the prime number theorem imply the increasing case. Kevin Ford, James Maynard and Terence Tao proved a stronger bound.",
+      "motivation": "Prime gaps control the change in a prime divided by its index. Erdős asked whether the quotient increases strictly on both steps of a three-term window at infinitely many starts.",
+      "statement": "Are there infinitely many positive integers $n$ for which\n\n$$u_n<u_{n+1}<u_{n+2}\\,?$$",
+      "title": "Erdős’s question on infinitely many strictly increasing triples of consecutive prime-to-index ratios"
+    },
+    "zh": {
+      "contribution": "Lean 从下标零开始枚举全部素数，并在无穷多个起点的每一个都要求同一三项窗口内有两次严格上升。",
+      "credit": "Paul Erdős 于 1965 年在印刷第 204 页提出该问题，并在同页重述其 1949 年关于两个连续大素数间隔的定理。该定理与素数定理合用给出递增一支的肯定答案。Kevin Ford、James Maynard 和 Terence Tao 后来加强了间隔下界。",
+      "motivation": "相邻素数的间隔决定素数与序号之比的升降。Erdős 问这一比值能否在无穷多个三项窗口中连续两次严格上升。",
+      "statement": "是否存在无穷多个正整数 $n$ 满足\n\n$$u_n<u_{n+1}<u_{n+2}\\,?$$",
+      "title": "Erdős 关于相邻三项素数与序号之比严格递增无穷多次的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-055422-300D-ErdosPrimeRatioInfinitelyManyIncreasingTriples",
+  "review_scope": {
+    "boundary_cases": "Lean n = 0 is paper index 1 and gives the first window 2, 3/2, 5/3, which fails the first strict increase. An equality on either step also fails the target.",
+    "correspondence": {
+      "conclusion": "Infinitely many starts have strict increases on both steps from the first term to the third.",
+      "correspondence": "The bijection n ↦ n + 1 takes Lean starts to paper starts. It preserves adjacency, the two real comparisons, and infinitude of the set of qualifying starts.",
+      "definitions": "At Lean index n the numerator is the paper’s p_{n+1}, and the denominator is the real value of n + 1.",
+      "hypotheses": "The paper uses the increasing enumeration of all primes and positive integer indices. Each paper index has a corresponding natural Lean index and a positive real denominator.",
+      "reviewer": "site-review--4MKSXzwrlPyXqdB1HUIeA2f5zC_3mKEIsc4kvmu-AI",
+      "scope": "The decreasing triple is a separate alternative answered by bounded spans of three primes. The density question on the same page counts one-step comparisons.",
+      "source_statement": "Erdős’s 1965 printed page 204 asks whether either strict three-term chain has infinitely many solutions. The frozen proposition takes the increasing alternative. The same page recalls the 1949 theorem that implies this alternative with the prime number theorem."
+    },
+    "dependencies": "The statement uses Mathlib prime enumeration, real division and strict order, and Set.Infinite. The written argument uses the prime number theorem and Erdős’s theorem (5) on simultaneous large gaps. Ford, Maynard and Tao’s Theorem 1 gives a second proof route.",
+    "domains": "Lean indices range over ℕ, and the quotients and their strict comparisons lie in ℝ. All positive paper indices are represented.",
+    "nonvacuity": "At paper index 2 the window is 3/2 < 5/3 < 7/4. Erdős’s 1949 theorem and the prime number theorem guarantee such windows at arbitrarily large indices.",
+    "preparer": "site-publication-c8522df51009405422bce80634f8d5b5b4ead64c",
+    "reviewer": "site-review--4MKSXzwrlPyXqdB1HUIeA2f5zC_3mKEIsc4kvmu-AI",
+    "source_sha256": "78e3f83a76c8848df3d49351f6a362b02bb9355a0a0bc2d6b99cc6a070e74c5b",
+    "target_digest": "d4047c16efaf4dd0c6003f7e48448512c8b844825e4b5086ef82a6b999df2653"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Er65b, p. 204, increasing alternative in the sentence beginning “We do not know if”.",
+    "path": "README.md",
+    "prior_credit": "Erdős’s two-consecutive-large-gaps theorem of 1949, cited immediately after the question in Er65b, implies the answer with the prime number theorem. Ford, Maynard and Tao give a stronger bound in Theorem 1 of Chains of Large Gaps Between Primes. The argument follows from the 1949 theorem recalled on the same page as the question.",
+    "revision": "c8522df51009405422bce80634f8d5b5b4ead64c",
+    "sha256": "78e3f83a76c8848df3d49351f6a362b02bb9355a0a0bc2d6b99cc6a070e74c5b"
+  },
+  "source_digest": "78e3f83a76c8848df3d49351f6a362b02bb9355a0a0bc2d6b99cc6a070e74c5b",
+  "sources": {
+    "README.md": {
+      "sha256": "78e3f83a76c8848df3d49351f6a362b02bb9355a0a0bc2d6b99cc6a070e74c5b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let u : ℕ → ℝ := fun n => (Nat.nth Nat.Prime n : ℝ) / ((n : ℝ) + 1)\n  Set.Infinite {n : ℕ | u n < u (n + 1) ∧ u (n + 1) < u (n + 2)}\n",
+    "state": "preparing",
+    "target_digest": "d4047c16efaf4dd0c6003f7e48448512c8b844825e4b5086ef82a6b999df2653"
+  },
+  "target_id": "proposition"
+}
